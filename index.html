@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Email Reply Automation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>AI Email Reply Automation</h1>
+        <button class="toggle-btn">Active</button>
+    </header>
+
+    <section class="status-card">
+        <h2>Automation Status</h2>
+        <p><strong>Status:</strong> Active</p>
+        <p><strong>Unread Emails:</strong> 3</p>
+        <p><strong>Last Checked:</strong> 2 minutes ago</p>
+        <p><strong>Next Check:</strong> In 10 minutes</p>
+    </section>
+
+    <section class="emails-section">
+        <h2>Incoming Emails</h2>
+        <table>
+            <tr>
+                <th>Sender</th>
+                <th>Subject</th>
+                <th>Status</th>
+            </tr>
+            <tr>
+                <td>client@gmail.com</td>
+                <td>Project Details</td>
+                <td class="done">Replied</td>
+            </tr>
+            <tr>
+                <td>hr@company.com</td>
+                <td>Interview Update</td>
+                <td class="done">Replied</td>
+            </tr>
+            <tr>
+                <td>info@abc.com</td>
+                <td>Query</td>
+                <td class="pending">Pending</td>
+            </tr>
+        </table>
+    </section>
+
+    <section class="reply-preview">
+        <h2>AI Reply Preview</h2>
+        <div class="email-box">
+            <h3>Original Email:</h3>
+            <p>Hello, I want to know about your pricing...</p>
+        </div>
+
+        <div class="email-box">
+            <h3>AI Generated Reply:</h3>
+            <p>Hello! Thank you for contacting us. Here are the pricing details…</p>
+        </div>
+
+        <button class="approve-btn">Approve & Send</button>
+        <button class="edit-btn">Edit Reply</button>
+    </section>
+
+    <section class="settings">
+        <h2>Settings</h2>
+
+        <label>Reply Tone:
+            <select>
+                <option>Professional</option>
+                <option>Polite</option>
+                <option>Friendly</option>
+            </select>
+        </label>
+
+        <label>Auto Send:
+            <select>
+                <option>Enabled</option>
+                <option>Disabled</option>
+            </select>
+        </label>
+
+        <label>Daily Email Limit:
+            <input type="number" value="50">
+        </label>
+    </section>
+
+    <section class="logs">
+        <h2>Logs</h2>
+        <ul>
+            <li>[12:41 PM] Replied to client@gmail.com</li>
+            <li>[12:28 PM] Replied to hr@company.com</li>
+            <li>[11:50 AM] No new emails found</li>
+        </ul>
+    </section>
+
+    <button onclick="sendAction('send')">Approve & send</button>
+    <script>
+        function sendAction(action) {
+            fetch("https://ashishnawani21.app.n8n.cloud/webhook/email-ui",{
+                method: "POST",
+                headers: { "content-type": "application/json"},
+                body: JSON.stringify({ action })
+
+            })
+            .then(r => r.text())
+            .then(d => console.log("Response:",));
+        }
+    </script>
+</body>
+</html>
